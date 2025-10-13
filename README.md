@@ -1,6 +1,6 @@
 # Vast.ai Hashcat Dockers
 
-![Docker Hub](http://dockeri.co/image/justcake/street-cloud)
+![Docker Hub](https://hub.docker.com/r/justcake/street-cloud/tags)
 
 ![CUDA](https://img.shields.io/docker/image-size/justcake/street-cloud/cuda?label=cuda)
 ![CUDA New](https://img.shields.io/docker/image-size/justcake/street-cloud/cuda-new?label=cuda%20new)
