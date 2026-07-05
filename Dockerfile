@@ -31,8 +31,11 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 WORKDIR /root
 
+ARG HASHCAT_REF=c462122a83783a69b18eda32f8927a74b24cdf50
+
 RUN git clone https://github.com/hashcat/hashcat.git \
     && cd hashcat \
-    && make 
+    && git checkout "${HASHCAT_REF}" \
+    && make -j"$(nproc)"
 
 WORKDIR /root/hashcat
