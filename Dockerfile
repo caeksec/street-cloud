@@ -29,7 +29,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && echo "/usr/local/nvidia/lib" >> /etc/ld.so.conf.d/nvidia.conf \
     && echo "/usr/local/nvidia/lib64" >> /etc/ld.so.conf.d/nvidia.conf
 
-# OpenSSH 10.6p2 client only (ML-KEM post-quantum key exchange); autoconf is removed after the build
+# OpenSSH 10.6p2 client only (ML-KEM post-quantum key exchange), installed under /usr/local so
+# apt-installed openssh-server (e.g. vast.ai) does not conflict; autoconf is removed after the build
 ARG OPENSSH_REF=d449e662b6b8b8cb20e852d8084c269af1c5e8f1
 
 RUN apt-get update && apt-get install -y --no-install-recommends autoconf \
@@ -37,16 +38,15 @@ RUN apt-get update && apt-get install -y --no-install-recommends autoconf \
     && cd /tmp/openssh \
     && git checkout "${OPENSSH_REF}" \
     && autoconf && autoheader \
-    && ./configure --prefix=/usr --sysconfdir=/etc/ssh \
+    && ./configure --prefix=/usr/local --sysconfdir=/usr/local/etc/ssh \
     && make -j"$(nproc)" \
     && make install-nokeys DESTDIR=/tmp/openssh-stage \
     && cd /tmp/openssh-stage \
-    && install -m 0755 usr/bin/ssh usr/bin/scp usr/bin/sftp usr/bin/ssh-add \
-        usr/bin/ssh-agent usr/bin/ssh-keygen usr/bin/ssh-keyscan /usr/bin/ \
-    && install -d /usr/libexec \
-    && install -m 0755 usr/libexec/ssh-pkcs11-helper usr/libexec/ssh-sk-helper /usr/libexec/ \
-    && install -d /etc/ssh \
-    && install -m 0644 etc/ssh/ssh_config /etc/ssh/ssh_config \
+    && install -d /usr/local/bin /usr/local/libexec /usr/local/etc/ssh \
+    && install -m 0755 usr/local/bin/ssh usr/local/bin/scp usr/local/bin/sftp usr/local/bin/ssh-add \
+        usr/local/bin/ssh-agent usr/local/bin/ssh-keygen usr/local/bin/ssh-keyscan /usr/local/bin/ \
+    && install -m 0755 usr/local/libexec/ssh-pkcs11-helper usr/local/libexec/ssh-sk-helper /usr/local/libexec/ \
+    && install -m 0644 usr/local/etc/ssh/ssh_config /usr/local/etc/ssh/ssh_config \
     && cd / \
     && rm -rf /tmp/openssh /tmp/openssh-stage \
     && apt-get purge -y --auto-remove autoconf \
