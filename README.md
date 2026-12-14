@@ -51,6 +51,8 @@ docker pull justcake/street-cloud:5090
 ```
 
 **Changelog:**
+- Updated to Hashcat 8.1.0 (adds attack modes `-a 4` PCFG, `-a 5` Table, `-a 8` Generic, `-a 10` PRINCE, `-a 12` Hybrid and `-a 13` Token Mask)
+- Added OpenSSH 10.6p2 client with post-quantum key exchange (`mlkem768x25519-sha256`); the `5090-ssh` tag is merged into `5090`
 - Updated to Hashcat 7.1.2
 - Updated to Hashcat 7.0.0
 - CUDA 12.8 support
